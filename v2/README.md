@@ -121,3 +121,9 @@ Geel gemarkeerd op de pagina (`class="ph"`). NL en DE hebben dezelfde, plus een 
 - **Verkoopweekendknoppen** (27 november 2026): het klikscript in de funnel-head (`ghl/clarity-head-trackingcode.html`) laat
   `#sr-formulieren` direct naar de kolom van "SR - VD" / "SR - VD - DE" scrollen (herkend aan de formulier-ID), zodat bezoekers niet
   eerst bij de brochure uitkomen. Getest op desktop (NL en DE) en mobiel (NL, heroknop en vaste balk).
+- **AFM-vrijstellingsbeeld** (4 december 2026): de tekstregel "Let op! U belegt buiten AFM-toezicht. Geen vergunningplicht voor
+  deze activiteit." is op NL-control en variant B vervangen door het officiële AFM-beeld (vrijstellingsvermelding vergunning):
+  breed (afm3, 1176 x 146) op desktop, compact in drie regels (afm4, 586 x 123) op mobiel. Twee plekken: onder de
+  rendementsprognose (blok 1) en in de voettekst (blok 2). Op DE het Engelse AFM-beeld ("No license required"), de Duitse zin blijft
+  eronder staan. Bron: `~/Downloads/Vrijstellingsvermelding - Copy/`. Bestanden `images/afm-*.webp`, in GHL Media Storage; de
+  geplakte blokken verwijzen naar `files.leadconnectorhq.com`. Class `.afm-beeld` in `srp.css`.

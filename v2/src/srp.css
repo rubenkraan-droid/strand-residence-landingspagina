@@ -37,6 +37,8 @@
 .srp .btn:focus-visible,.srp summary:focus-visible{outline:3px solid var(--zandgoud);outline-offset:3px}
 .srp .vrij{font-size:.94rem;margin:12px 0 0}
 .srp .afm{font-size:.9rem;line-height:1.5;margin:18px 0 0;padding:10px 0 10px 14px;border-left:2px solid var(--zandgoud)}
+/* AFM-vrijstellingsbeeld (officieel beeld AFM, 4 december 2026): breed op desktop, compact op mobiel */
+.srp .afm-beeld{margin:18px 0 0}.srp .afm-beeld img{display:block;width:100%;max-width:420px;height:auto;background:#fff}@media (min-width:760px){.srp .afm-beeld img{max-width:560px}}
 .srp .ph{background:#FFF3C4;color:#4A3B00;padding:0 4px;border-radius:2px;font-size:.92em}
 /* hero */
 .srp .hero{position:relative;padding:0;min-height:92svh;display:flex;align-items:flex-end;color:var(--wit);background:var(--nacht);overflow:hidden}
