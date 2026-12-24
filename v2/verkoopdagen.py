@@ -5,7 +5,10 @@ want build.py schrijft GitHub-beeld-URL's en de geplakte blokken gebruiken GHL M
 Gebruik (vanuit v2):  python3 verkoopdagen.py vr-za 2027-01-29 7
                       python3 verkoopdagen.py do-vr 2027-01-28 8
 Eerste datum = de eerste dag van de eerste verkoopdag; daarna elke drie weken, zo vaak als het getal zegt.
-Neem alleen data op die in het feitenblad staan."""
+Neem alleen data op die in het feitenblad staan.
+
+Daarna in GHL opnieuw plakken, op NL-control, variant B en DE: blok 2 en de kop boven het aanmeldformulier.
+Pushen naar GitHub past ook de datum in de mails aan (Supabase-functie sr-verkoopdag leest NL-blok-2)."""
 import re, sys, pathlib, datetime as dt
 
 HIER = pathlib.Path(__file__).resolve().parent
@@ -45,13 +48,16 @@ def zet(pad, maak):
     print("bijgewerkt:", pad.relative_to(HIER))
 
 
+KOPPEN = (("ghl/NL-kop-verkoopweekend.html", li_nl), ("ghl/DE-kop-verkaufswochenende.html", li_de))
 eerste, laatste = reeks[0], reeks[-1]
-NL = ("src/nl.html", "voorbeeld-nl.html", "ghl/NL-blok-1-boven-formulieren.html", "ghl/NL-blok-1-variant-b-headline.html")
-DE = ("src/de.html", "voorbeeld-de.html", "ghl/DE-blok-1-boven-formulieren.html")
+NL = ("src/nl.html", "voorbeeld-nl.html", "ghl/NL-blok-2-onder-formulieren.html")
+DE = ("src/de.html", "voorbeeld-de.html", "ghl/DE-blok-2-onder-formulieren.html")
 for naam in NL:
     zet(HIER / naam, li_nl)
 for naam in DE:
     zet(HIER / naam, li_de)
+for naam, maak in KOPPEN:  # datum boven het aanmeldformulier
+    zet(HIER / naam, maak)
 
 # toelichting in de bron
 for nl in (HIER / n for n in NL):

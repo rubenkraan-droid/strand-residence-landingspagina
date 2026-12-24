@@ -18,7 +18,7 @@ fbq('track', 'PageView');
   try { c = JSON.parse(sessionStorage.getItem("sr_conv") || localStorage.getItem("sr_conv") || "null"); } catch (e) {}
   if (!c || !c.id || (c.e !== "Lead" && c.e !== "Schedule") || Date.now() - (c.t || 0) > 3600000) return;
   try { if (localStorage.getItem("sr_conv_verstuurd") === c.id) return; } catch (e) {}
-  fbq('track', c.e, {}, { eventID: c.id });
+  fbq('track', c.e, {}, { eventID: c.id }); if (c.e === "Schedule") fbq('track', 'Lead', {}, { eventID: c.id.replace("schedule_", "lead_") }); // verkoopdag telt ook als Lead
   try { localStorage.setItem("sr_conv_verstuurd", c.id); sessionStorage.removeItem("sr_conv"); localStorage.removeItem("sr_conv"); } catch (e) {}
 })();
 </script>

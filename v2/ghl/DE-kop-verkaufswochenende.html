@@ -1,3 +1,12 @@
-<!-- Strand Residence | DE | Custom Code bovenaan de formulierkolom SR - VD - DE (boven het GHL-formulier). Gebruikt de CSS uit blok 1. -->
-<style>.srp.fkop{background:transparent;text-align:center;padding:8px 12px 4px}.srp.fkop h2{font-size:clamp(1.45rem,3.4vw,1.95rem);margin:0 0 .35em}.srp.fkop p{margin:0 auto;max-width:28em;font-size:16px;line-height:1.5}.srp.fkop .label{margin-bottom:.5em}</style>
-<div class="srp fkop" lang="de"><span class="label">Verkaufswochenende</span><h2>Zum Verkaufswochenende anmelden</h2><p>Willem ruft Sie an, um Ihren Besuch zu planen. Unverbindlich.</p></div>
+<!-- Strand Residence | DE | Custom Code bovenaan de formulierkolom SR - VD - DE (boven het GHL-formulier). Gebruikt de CSS uit blok 1. De datumlijst komt uit verkoopdagen.py; alleen de eerstvolgende is zichtbaar. -->
+<style>.srp.fkop{background:transparent;text-align:center;padding:8px 12px 4px}.srp.fkop h2{font-size:clamp(1.45rem,3.4vw,1.95rem);margin:0 0 .35em}.srp.fkop p{margin:0 auto;max-width:28em;font-size:16px;line-height:1.5}.srp.fkop .label{margin-bottom:.5em}.srp.fkop .datum{border:0;padding:0;margin:0 0 .5em}.srp.fkop .data li:first-child{font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--terra-d)}.srp.fkop .data li:nth-child(n+2){display:none}.srp.fkop .datum .label{display:none;margin:0}.srp.fkop .datum.leeg .label{display:block}</style>
+<div class="srp fkop" lang="de"><div class="datum"><span class="label">Verkaufswochenende</span><ol class="data">
+  <li data-eind="2027-01-30">Freitag, 29. und Samstag, 30. Januar 2027</li>
+  <li data-eind="2027-02-20">Freitag, 19. und Samstag, 20. Februar 2027</li>
+  <li data-eind="2027-03-13">Freitag, 12. und Samstag, 13. März 2027</li>
+  <li data-eind="2027-04-03">Freitag, 2. und Samstag, 3. April 2027</li>
+  <li data-eind="2027-04-24">Freitag, 23. und Samstag, 24. April 2027</li>
+  <li data-eind="2027-05-15">Freitag, 14. und Samstag, 15. Mai 2027</li>
+  <li data-eind="2027-06-05">Freitag, 4. und Samstag, 5. Juni 2027</li>
+</ol></div><h2>Zum Verkaufswochenende anmelden</h2><p>Willem ruft Sie an, um Ihren Besuch zu planen. Unverbindlich.</p></div>
+<script>(function(){var v=new Date().toISOString().slice(0,10);document.querySelectorAll(".srp.fkop .data").forEach(function(u){u.querySelectorAll("li").forEach(function(l){if(l.dataset.eind<v)l.remove()});if(!u.children.length)u.closest(".datum").classList.add("leeg")})})();</script>

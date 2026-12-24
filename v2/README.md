@@ -2,13 +2,30 @@
 
 Gebouwd volgens `../prompt-landingspagina-strand-residence.md`. De bestaande `index.html` en `ghl/` in de map erboven zijn niet aangeraakt.
 
+## Plek van het formulier (24 december 2026)
+
+De formulieren staan op NL-control, variant B en DE na de foto's en de belangrijkste voordelen: op ongeveer 20% van de pagina (was 89%;
+op 24 december heel kort op 10%, direct onder de feitenband). Drie onafhankelijke beoordelaars scoorden vier plekken op desktop en mobiel
+(max. 300, alleen de NL-pagina; DE volgt dezelfde plek): 20% 222, 41% 206, onderaan 201, 10% 180. Het zijn oordelen, geen metingen: vergelijk de conversie en de
+leadkwaliteit vóór en na 24 december. Aan de tekst en de formulieren zelf is niets veranderd.
+
+- **Blok 1 (boven)**: hero, feitenband, sfeerbeelden, daarna NL "Geld in de holding" of DE "Fast dreizehn Wochen", formulierkop en de
+  vaste balk mobiel. Variant B verschilt nog steeds alleen in de H1 en het Clarity-label.
+- **Blok 2 (onder)**: "wat gebeurt er na verzenden", daarna de overige secties, nogmaals de vaste balk mobiel en de voettekst. Blok 2 is
+  gelijk voor NL-control en variant B.
+- De datumlijst van de verkoopdagen staat dus nu in **blok 2**. `verkoopdagen.py` is daarop aangepast; plak na een wijziging blok 2.
+- **LET OP, eerst doen voor je pusht**: de Supabase-functie `sr-verkoopdag` leest de datumlijst op GitHub nog uit
+  `NL-blok-1-boven-formulieren.html`. Zet de constante `PAGINA` in die functie op `NL-blok-2-onder-formulieren.html` op het moment
+  dat deze versie gepusht wordt, anders vindt ze geen data voor de mails. Tot die tijd werkt ze op de oude versie op GitHub.
+- Waar hieronder staat dat iets in blok 1 zit, geldt voor alles na de formulieren (datumlijst, rendement, beeldbanden) nu blok 2.
+
 ## Bestanden
 
 | Bestand | Wat |
 |---|---|
 | `voorbeeld-nl.html`, `voorbeeld-de.html` | Volledige voorbeeldpagina's. De formulieren zijn gestippelde placeholders. |
-| `ghl/NL-blok-1-boven-formulieren.html` | GHL Custom Code: hero tot en met de formulierkop, plus de vaste balk |
-| `ghl/NL-blok-2-onder-formulieren.html` | GHL Custom Code: "wat gebeurt er na verzenden" en de voettekst |
+| `ghl/NL-blok-1-boven-formulieren.html` | GHL Custom Code: hero, feitenband, sfeer, voordelen, formulierkop en vaste balk |
+| `ghl/NL-blok-2-onder-formulieren.html` | GHL Custom Code: "wat gebeurt er na verzenden", alle overige secties, de vaste balk en de voettekst |
 | `ghl/DE-blok-1-...`, `ghl/DE-blok-2-...` | Hetzelfde voor /de |
 | `src/` | Bron: `nl.html`, `de.html`, `srp.css`. Hier wijzigen, daarna `python3 build.py` |
 

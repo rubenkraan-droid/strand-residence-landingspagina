@@ -1,3 +1,12 @@
-<!-- Strand Residence | NL | Custom Code bovenaan de formulierkolom SR - VD (boven het GHL-formulier). Gebruikt de CSS uit blok 1. -->
-<style>.srp.fkop{background:transparent;text-align:center;padding:8px 12px 4px}.srp.fkop h2{font-size:clamp(1.45rem,3.4vw,1.95rem);margin:0 0 .35em}.srp.fkop p{margin:0 auto;max-width:28em;font-size:16px;line-height:1.5}.srp.fkop .label{margin-bottom:.5em}</style>
-<div class="srp fkop" lang="nl"><span class="label">Verkoopweekend</span><h2>Meld u aan voor het verkoopweekend</h2><p>Willem belt u om uw bezoek in te plannen. Vrijblijvend.</p></div>
+<!-- Strand Residence | NL | Custom Code bovenaan de formulierkolom SR - VD (boven het GHL-formulier). Gebruikt de CSS uit blok 1. De datumlijst komt uit verkoopdagen.py; alleen de eerstvolgende is zichtbaar. -->
+<style>.srp.fkop{background:transparent;text-align:center;padding:8px 12px 4px}.srp.fkop h2{font-size:clamp(1.45rem,3.4vw,1.95rem);margin:0 0 .35em}.srp.fkop p{margin:0 auto;max-width:28em;font-size:16px;line-height:1.5}.srp.fkop .label{margin-bottom:.5em}.srp.fkop .datum{border:0;padding:0;margin:0 0 .5em}.srp.fkop .data li:first-child{font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--terra-d)}.srp.fkop .data li:nth-child(n+2){display:none}.srp.fkop .datum .label{display:none;margin:0}.srp.fkop .datum.leeg .label{display:block}</style>
+<div class="srp fkop" lang="nl"><div class="datum"><span class="label">Verkoopweekend</span><ol class="data">
+  <li data-eind="2027-01-30">Vrijdag 29 en zaterdag 30 januari 2027</li>
+  <li data-eind="2027-02-20">Vrijdag 19 en zaterdag 20 februari 2027</li>
+  <li data-eind="2027-03-13">Vrijdag 12 en zaterdag 13 maart 2027</li>
+  <li data-eind="2027-04-03">Vrijdag 2 en zaterdag 3 april 2027</li>
+  <li data-eind="2027-04-24">Vrijdag 23 en zaterdag 24 april 2027</li>
+  <li data-eind="2027-05-15">Vrijdag 14 en zaterdag 15 mei 2027</li>
+  <li data-eind="2027-06-05">Vrijdag 4 en zaterdag 5 juni 2027</li>
+</ol></div><h2>Meld u aan voor het verkoopweekend</h2><p>Willem belt u om uw bezoek in te plannen. Vrijblijvend.</p></div>
+<script>(function(){var v=new Date().toISOString().slice(0,10);document.querySelectorAll(".srp.fkop .data").forEach(function(u){u.querySelectorAll("li").forEach(function(l){if(l.dataset.eind<v)l.remove()});if(!u.children.length)u.closest(".datum").classList.add("leeg")})})();</script>
